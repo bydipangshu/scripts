@@ -2,7 +2,7 @@
 set -e
 
 if [ "$EUID" -ne 0 ]; then
-  echo "Run as root: sudo bash $0"
+  echo "Run the script as root: sudo bash $0"
   exit 1
 fi
 
@@ -39,7 +39,7 @@ genfstab -U /mnt | tee /mnt/etc/fstab
 arch-chroot /mnt /bin/bash <<'EOF'
 set -e
 export TERM=xterm-256color
-apt install linux-image-amd64 linux-headers-amd64 -y
+apt install btrfs-progs linux-image-amd64 linux-headers-amd64 -y
 ln -sf /usr/share/zoneinfo/Asia/Kolkata /etc/localtime
 apt install locales -y
 sed -i 's/^# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
@@ -61,12 +61,15 @@ systemctl enable NetworkManager
 [ -f /etc/network/interfaces ] && mv /etc/network/interfaces /etc/network/interfaces.bak || true
 systemctl disable systemd-networkd 2>/dev/null || true
 apt install fastfetch vim -y
-clear
-fastfetch
-echo "Installation complete!"
-echo "Preparing for reboot..."
-sleep 3
+clear || true
+fastfetch || true
+sleep 0.5
+echo -e '\033[1;32mInstallation complete!\033[0m'
+sleep 1
+echo -e '\033[1;37mPreparing for reboot...\033[0m'
+sleep 7
 EOF
 umount -R /mnt
 swapoff /dev/nvme0n1p3
+sync
 reboot
