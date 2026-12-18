@@ -10,7 +10,7 @@ echo "Welcome to the Debian installation script!"
 sleep 1
 echo "Beginning installation process..."
 sleep 1
-apt install debootstrap arch-install-scripts dosfstools btrfs-progs gdisk nvme-cli -y
+apt install debootstrap arch-install-scripts dosfstools btrfs-progs gdisk nvme-cli parted -y
 sgdisk --zap-all /dev/nvme0n1
 nvme format /dev/nvme0n1 --ses=1 --force
 partprobe
