@@ -13,7 +13,7 @@ sleep 1
 apt install debootstrap arch-install-scripts dosfstools btrfs-progs gdisk nvme-cli parted -y
 sgdisk --zap-all /dev/nvme0n1
 nvme format /dev/nvme0n1 --ses=1 --force
-partprobe
+partprobe || true
 udevadm settle
 sgdisk -o /dev/nvme0n1
 sgdisk -n 1:0:+1.5G -t 1:ef00 /dev/nvme0n1
